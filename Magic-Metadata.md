@@ -1,4 +1,12 @@
-This page is a one-stop guide to creating magic metadata for adaptor functions.
+This page is a one-stop guide to creating magic metadata for adaptor functions
+
+OpenFn magic works by first building a model of a datasource - basically a hierarchical list of schema - and then querying that model with json path.
+
+If you want to add magic to an adaptor, you need to:
+
+* Ensure there's a metadata model for that datasource (and that it has the right information)
+* Write json path queries as jsdoc annotations in Adaptor.js
+* Write unit tests against your annotations
 
 # The Model
 
