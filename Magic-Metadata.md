@@ -31,15 +31,38 @@ type Entity = {
   children?: Entity[] | Record<string, Entity>;
 }
 ```
+## CLI Utils
 
-# Creation Process
+The adaptors repo has `metadata` command which can generate metadata and mock metadata for a given adaptor.
 
-This is what the process of creating a magic function looks like:
+To generate metadata based on some config, run this from the repo root:
+```
+pnpm metadata generate <adaptor> <path/to/config>
+```
+Where the config path is relative to the adaptor.
 
-## 1. Write a metadata adaptor
+So, to generate salesforce metadata, do
+```
+pnpm metadata generate salesforce src/metadata/config.js
+```
 
-This repo provides a number of utilities and patterns to make it easier to write metadata functions. The role of this function is to model the contents of a backend datasource, specified by config data.
+You will need to ensure the OPENFN_SF_USER, OPENFN_SF_PASS, and OPENFN_SF_TOKEN env vars are set (see the config.js file).
 
+Unit tests for metadata functions run against cached data objects (more on this later). To (re)create these, run the `populate-mock` command:
+
+```
+pnpm metadata populate-mock salesforce src/metadata/config.js
+```
+
+## Creating metadata functions
+
+If it doesn't already exist (or doesn't generate the right data for you), the first job is to create or modify a metadata function.
+
+In the `src/meta` directory in the adaptor, create a metadata.js file. This should export a single default function which takes state (with config) and returns a model.
+
+You can implement this however you like, but a good convention is to create a helper library
+
+[old]
 Developers create a `src/meta/metadata.js` file with the main metadata function in it. This receives a state object (with config) and returns a hierarchical model of the data source.
 
 Developers are encouraged to create a a `src/meta/helper.js` file which contains helper functions which call up to the actual datasource. These can be automatically mocked out for unit testing.
