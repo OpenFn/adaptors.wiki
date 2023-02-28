@@ -10,27 +10,47 @@ If you want to add magic to an adaptor, you need to:
 
 # The Model
 
-The metadata model is a very lightweight heirarchical model. It still need a little work.
+The metadata model is a very lightweight heirarchical model.
 
 The basic structure is a tree of Entities which look like this:
-
-Note: the current implementation isn't quite the same, I'm just about to update it and bring it all into line
-
 ```
 type Entity = {
-  label?: string; // human readable label
+  name: string; // the value when inserted
   type: string; // domain-specific type string (eg OrgUnit, sObject)
-  datatype?: string; // the javascript type (shown in monaco)
-  desc?: string;
-  value?: string; // the value when inserted (TODO: support templating?)
 
-  // Is this system/admin entity?
-  system?: boolean;
-  
-  // children can be an array or a named map
+  label?: string; // human readable label
+  datatype?: string; // the javascript type (shown in monaco)
+  desc?: string; // a longer description
+
   children?: Entity[] | Record<string, Entity>;
+
+  // arbitrary extra stuff  goes in the meta object
+  meta?: Record<string, any>;
 }
 ```
+
+An entity can either have an array of arbitrary children, like Salesforce:
+```
+{
+  name: "my-salesforce-instance",
+  children: [{
+    name: "a"
+    type "sobject"
+  }]
+}
+```
+Or can have typed children, like DHIS2:
+```
+{
+  name: "my-dhis2-instance",
+  children: {
+    "orgUnits": [...],
+    "trackedEntityTypes": [...]
+  }
+}
+```
+This can make writing json path queries a little easier.
+
 ## CLI Utils
 
 The adaptors repo has `metadata` command which can generate metadata and mock metadata for a given adaptor.
@@ -41,40 +61,46 @@ pnpm metadata generate <adaptor> <path/to/config>
 ```
 Where the config path is relative to the adaptor.
 
-So, to generate salesforce metadata, do
+For example, to generate salesforce metadata:
 ```
 pnpm metadata generate salesforce src/metadata/config.js
 ```
+Note: you will need to ensure the OPENFN_SF_USER, OPENFN_SF_PASS, and OPENFN_SF_TOKEN env vars are set (see the config.js file).
 
-You will need to ensure the OPENFN_SF_USER, OPENFN_SF_PASS, and OPENFN_SF_TOKEN env vars are set (see the config.js file).
-
-Unit tests for metadata functions run against cached data objects (more on this later). To (re)create these, run the `populate-mock` command:
-
-```
-pnpm metadata populate-mock salesforce src/metadata/config.js
-```
+You should commit a sandbox model into this repo so that you can write unit tests against it later.
 
 ## Creating metadata a function
 
 If it doesn't already exist (or doesn't generate the right data for you), the first job is to create or modify a metadata function.
 
-In the `src/meta` directory in the adaptor, create a metadata.js file. This should export a single default function which takes state (with config) and returns a model.
-
+In the `src/meta` directory in the adaptor, create a metadata.js file with the following signature:
+```
+export default function(configuration = {}, mock = false): Model
+```
 Your metadata functions has two jobs:
 1) Fetch some kind of raw schema data from the datasource
 2) Convert that schema into an openfn model
 
-You should write a set of helper functions to help you with 1, where each function basically runs a query against the datasource (ie, get all sobjects or get all orgunits). This helper can be automocked to cache the results for unit testing later, which is super useful.
+You should write a set of helper functions to help you with (1), where each function basically runs a query against the datasource (ie, get all sobjects or get all orgunits). This helper can be auto-mocked to cache the results for unit testing later, which is super useful.
 
 The helper function is a factory which takes config as an argument and returns an object with functions.
+```
+export default function createHelper(configuration = {}): { [fnName: string]: (...any) => object
+```
+See Salesforce for an example.
 
 To test your metadata function, use the metadata command from the root: `pnpm metadata generate <adaptor> <config>`. The results will be saved to `src/metada/data/metadata.json` for you to inspect.
 
-You can also test the helpers by providing a `src/meta/populate-mock-data.js` file, which should exercise the helper function and write the results to disk.
+You can cache data from helper functions by providing a `src/meta/populate-mock-data.js` file, which should exercise the helper functions and write the results to disk. The auto-mock will:
+* Wrap each function defined in your helper
+* Save the results to a file in `src/meta/data` of the form `fnName-__arg1__argN` (ie, the function name followed by its arguments)
+* When called, will return the locally saved data rather than calling out to a live endpoint.
 
-## Testing a metadata function
+Using a mock metadata function (or mock helpers) you can then write unit tests against this cached data.
 
-It's a good idea to create unit test early for your metadata function. You may want separate tests on your metadata function and on its helpers.
+## Testing and mocks
+
+It's a good idea to create unit tests early for your metadata function. You may want separate tests on your metadata function and on its helpers.
 
 The metadata takes as second parameter a `mock`  flag. If true, the metadata should use a mock helper (which can be autogenerated). This is useful when writing unit tests because it'll test against saved data.
 
@@ -90,10 +116,22 @@ const metadata = async (configuration = {}, mock = false) => {
   }
 }
 ```
+Create a `populate-mock-data.js` file which calls to a live backend, calls helper functions, and saves the results to disk:
+```
+export default async () => {
+  const helper = await createHelper(state.configuration);
+  const mock = createMock(helper);
+  await mock.getGlobals();
+}
+```
+Use the populate-mock command to run this file and update your cached data:
+```
+pnpm metadata populate-mock salesforce src/metadata/config.js
+```
 
-## Writing Queries
+## Writing JSONPath queries
 
-Magic can be applied to parameters and object values used by the adaptor functions. 
+Given a metadata model, you can start writing queries to drive magic functions.
 
 Magic is simply a JSONPath query which pulls appropriate metadata out of the model in order to populate a picklist.
 
