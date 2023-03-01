@@ -142,6 +142,8 @@ Writing queries is hard. One day we'll have a tool to help, but for now the reco
 
 TODO - examples of jsdoc attributes for parameters and properties
 
+TODO - talk about arguments and placeholders
+
 ## Testing Queries
 
 Unit tests can automatically parse your adaptor's jsdoc and extract the query strings, so you can test against them directly.
