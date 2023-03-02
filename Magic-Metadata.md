@@ -133,16 +133,24 @@ pnpm metadata populate-mock salesforce src/metadata/config.js
 
 Given a metadata model, you can start writing queries to drive magic functions.
 
-Magic is simply a JSONPath query which pulls appropriate metadata out of the model in order to populate a picklist.
+Magic is simply a JSONPath query which pulls appropriate metadata out of the model in order to populate a picklist. Depending on what type of data you're looking up, you'll either want to return a list of strings or a list of entities.
+
+Write your query as a `@lookup` (name TBD) JSDoc annotation with the parameter name and a query
+```
+* @param {string} resourceType - Type of resource to create. E.g. `trackedEntityInstances`, `programs`, `events`, ...
+* @paramlookup resourceType $.children.resourceTypes[*]
+```
+Your json query will run against the model, with an entity at its root (`$`). It'll always query the children, so start with `$.children` and then some query/path.
+
+You can insert templated varibles into your query. At the time of writing, the only substitutable value is the args object, which for each argument name passed to the function, will provide a value (if known). This works well for string values passed to other arguments. Variablesare inserted via `{{x}}` syntax
+```
+* @paramlookup externalId - $.children[?(@.name=="{{args.sObject}}")].children[?(@.meta.externalId)].name
+```
 
 Writing queries is hard. One day we'll have a tool to help, but for now the recommended process is:
 * Paste some or all of your cached metadata into https://jsonpath.com
 * Write a query in the search bar
 * Paste the query into JSDoc
-
-TODO - examples of jsdoc attributes for parameters and properties
-
-TODO - talk about arguments and placeholders
 
 ## Testing Queries
 
