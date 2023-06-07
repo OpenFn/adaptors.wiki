@@ -1,6 +1,6 @@
 This is a living document for best practice guidelines for how to create adaptors
 
-* What http client to use? I'd say fetch, but we should provide a pattern for how to save cookies or reuse auth code
+* We are phasing out use of axios/superagent/http.get in favour of node's native fetch function. We MAY add a fetch-based helper in common to help this. Adaptors needing persistent sessions may want to use a client (or just add the header themselves)
 * Avoid polluting the state object where possible, and absolutely must tidyup any state at the end of the job
 * Adaptors using internal state or client objects should a) override the execute function to wrap setup and teardown functions at the start and end of the pipeline, and b) save the client object to a closure variable (not to state).
 * Wrap all parameters in `expandReferences()` calls (this ensures that arguments can be lazily evaluated against state)
