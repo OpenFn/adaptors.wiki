@@ -8,3 +8,4 @@ This is a living document for best practice guidelines for how to create adaptor
 * Provide callbacks so that users can "promote" stuff in `state.data` up to the top of the state object
 * Use `composeNextState(state, nextData)` when writing to state.data (this will ensure the references array gets updated)
 * Using async/await in adaptor code is... totally fine I think? We should take advantage of the improved syntax it offers
+* When writing an adaptor function, try to start by drafting some job code which USES that function. Compose it with get or each. 
