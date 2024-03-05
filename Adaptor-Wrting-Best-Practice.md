@@ -1,6 +1,8 @@
 This is a living document for best practice guidelines for how to create adaptors
 
-* We are phasing out use of axios/superagent/http.get in favour of node's native fetch function. We MAY add a fetch-based helper in common to help this. Adaptors needing persistent sessions may want to use a client (or just add the header themselves)
+* Use the common.http helper functions for any http stuff. No third party http libraries.
+* The first step in most adaptors is to provide a get/post wrapper, from which you can have general access to the backend API
+* Then you want to provide a user-friendly wrappers on the most common operations (or just the stuff you want to do in your job!)
 * Avoid polluting the state object where possible (ie, write clients to closure variables,rather than state).
 * If you DO write a client to state, always tidy it up at the end of the job.
 * Adaptors using internal state or client objects should a) override the execute function to wrap setup and teardown functions at the start and end of the pipeline, and b) save the client object to a closure variable (not to state).
@@ -24,3 +26,4 @@ export function get(path, options) {
 * Use `composeNextState(state, nextData)` when writing to state.data (this will ensure the references array gets updated)
 * Using async/await in adaptor code is... totally fine I think? We should take advantage of the improved syntax it offers
 * When writing an adaptor function, try to start by drafting some job code which USES that function. Compose it with get or each. 
+* Try to minimise the number of parameters in your function. Required arguments should be a parameter, everything else basically goes into a config object
