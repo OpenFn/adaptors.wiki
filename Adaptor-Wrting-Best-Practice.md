@@ -1,5 +1,7 @@
 This is a living document for best practice guidelines for how to create adaptors
 
+It is a rough working draft right now: take with a pinch of salt.
+
 * Use the common.http helper functions for any http stuff. No third party http libraries.
 * The first step in most adaptors is to provide a get/post wrapper, from which you can have general access to the backend API
 * Then you want to provide a user-friendly wrappers on the most common operations (or just the stuff you want to do in your job!)
@@ -27,3 +29,4 @@ export function get(path, options) {
 * Using async/await in adaptor code is... totally fine I think? We should take advantage of the improved syntax it offers
 * When writing an adaptor function, try to start by drafting some job code which USES that function. Compose it with get or each. 
 * Try to minimise the number of parameters in your function. Required arguments should be a parameter, everything else basically goes into a config object
+* It is probably good practice for every Operation to log what it is doing. It's probably also good to just log the result, rather than eg `console.log("starting query..."); ... console.log("Query completed with ${result.length} records!"`.
