@@ -1,0 +1,18 @@
+A reference for public adaptor documentation. Following these rules ensures consistency across the docsite and a better experience for everyone.
+
+## Capitalisation
+
+* capitalisation of types: primitives MUST be lower case (`string`, `boolean`, `number`, `function`), any complex type should be uppercase, like in Typescript (`Array`, `Operation`, `RequestOptions`, `State`). Object is a funny one but I suggest a plain `object` should be lowercase.
+* Any non-standard type like `Options` or `Response` SHOULD have a corresponding `@typedef` declaration
+
+## Spelling & Grammar
+
+* All documentation should be written in American English.
+* Sentences should generally end with a full stop
+
+## Examples
+
+* Examples should each have a caption
+* Each example should be concise and tell a single story. "Upload some data" or "parse multiple records". Any syntax/options which do not directly support the story should be removed
+* Examples should be reasonably realistic
+* Examples should generally return data from state rather than define it inline
