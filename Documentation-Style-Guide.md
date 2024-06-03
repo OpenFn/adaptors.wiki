@@ -16,3 +16,7 @@ A reference for public adaptor documentation. Following these rules ensures cons
 * Each example should be concise and tell a single story. "Upload some data" or "parse multiple records". Any syntax/options which do not directly support the story should be removed
 * Examples should be reasonably realistic
 * Examples should generally return data from state rather than define it inline
+
+## Changesets and release notes
+
+* Should we even both to include changesets for documentation?
