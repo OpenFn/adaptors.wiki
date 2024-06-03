@@ -10,6 +10,11 @@ A reference for public adaptor documentation. Following these rules ensures cons
 * All documentation should be written in American English.
 * Sentences should generally end with a full stop
 
+### Types
+
+* If a property or parameter support multiple types (including `object or array of objects`), how should they be styled? Using formal JS doc notation that no-one can understand? Using natural language? Typescript?
+* An object with multiple properties should use a typedef rather than adding `options.thingy` lines to the jsdoc
+
 ## Examples
 
 * Examples should each have a caption
