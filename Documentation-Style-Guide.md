@@ -24,4 +24,9 @@ A reference for public adaptor documentation. Following these rules ensures cons
 
 ## Changesets and release notes
 
+* Changesets are targeted at users of the adaptor, not other developers
+* Focus on API and behavioral changes, not internal/implementation details
 * Should we even both to include changesets for documentation?
+* A changeset should be a short, concise and specific mention of a change
+* Take care to mention any breaking changes and workarounds or migrations
+* You do not need to justify, sell or promote any changes in a changeset. Stick to the facts.
