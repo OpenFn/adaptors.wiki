@@ -74,7 +74,7 @@ In the docs server, watch for changes to docs.json:
 ```
 yarn generate-adaptors -w
 ```
-[TODO] Here in adaptors, you can watch a specific adaptor's docs from its subfolder:
+Here in adaptors, you can watch a specific adaptor's docs from its subfolder:
 ```
 pnpm build docs --watch
 ```
