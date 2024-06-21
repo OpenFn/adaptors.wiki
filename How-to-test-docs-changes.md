@@ -8,7 +8,7 @@ The commands you need
 
 Adaptors:
 ```
-pnpm -C packages/<adaptor> pnpm build docs
+pnpm -C packages/<adaptor> pnpm build docs --watch
 pnpm docs:watch
 ```
 Docss:
