@@ -2,6 +2,21 @@ If you make a change to the jsdoc of an adaptor, you may want to test the change
 
 This wiki page will show you how to do it.
 
+## tl;dr
+
+The commands you need
+
+Adaptors:
+```
+pnpm -C packages/<adaptor> pnpm build docs
+pnpm docs:watch
+```
+Docss:
+```
+yarn start:dev
+yarn generate-adaptors -w
+```
+
 ## Setup docs
 
 First, clone and setup the docs repo: https://github.com/openfn/docs
@@ -51,4 +66,20 @@ yarn start:dev
 ```
 Starting in dev mode will build from the monorepo right away. 
 
-While the server is running, you can run `yarn generate-adaptors -m` to build on the fly. 
+While the server is running, you can run `yarn generate-adaptors -m` to build on the fly, or pass `-w` to watch for changes.
+
+## Watching
+
+In the docs server, watch for changes to docs.json:
+```
+yarn generate-adaptors -w
+```
+[TODO] Here in adaptors, you can watch a specific adaptor's docs from its subfolder:
+```
+pnpm build docs --watch
+```
+
+And you can watch for all docs changes to recompile docs.json with
+```
+pnpm docs:watch
+```
