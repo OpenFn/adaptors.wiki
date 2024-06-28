@@ -30,3 +30,12 @@ export function get(path, options) {
 * When writing an adaptor function, try to start by drafting some job code which USES that function. Compose it with get or each. 
 * Try to minimise the number of parameters in your function. Required arguments should be a parameter, everything else basically goes into a config object
 * It is probably good practice for every Operation to log what it is doing. It's probably also good to just log the result, rather than eg `console.log("starting query..."); ... console.log("Query completed with ${result.length} records!"`.
+
+
+## error handling
+
+I want to say: on the event of an error, you should throw an object with details about the error. This will stop the workflow and inform the user. The runtime will handle the logging of that error.
+
+Should we throw an Error() with a message? If so it's kinda hard to add details, like it's not very elegant. An Error class provided by common or the runtime like `Error(message, details)`, where details is an object full of debugging information
+
+I don't think you should console.error and THEN throw. Just throw.
