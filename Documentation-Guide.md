@@ -1,6 +1,21 @@
-A reference for public adaptor documentation.
+A reference for public adaptor API documentation.
 
 Following these rules ensures consistency across the doc site and a better experience for everyone.
+
+## Detail
+
+Generally speaking, our documentation should give a broad but shallow explanation of how the adaptor works.
+
+It should not get stuck in implementation details, although it should explain enough to understand what the adaptor is actually doing.
+
+Low-level functions, which map directly to endpoints, should avoid explaining too much about what the endpoint does, and link to external documentation where possible. For example, it's not really the Salesforce adaptor's job to explain what an sObject is.
+
+Where the adaptor is opinionated - if it's a high level abstraction, or includes automation, or covers multiple endpoints - those opinionated bits should be explained.
+
+
+
+## Language
+
 
 ## Examples
 
