@@ -12,10 +12,13 @@ Low-level functions, which map directly to endpoints, should avoid explaining to
 
 Where the adaptor is opinionated - if it's a high level abstraction, or includes automation, or covers multiple endpoints - those opinionated bits should be explained.
 
-
+Where an adaptor exposes options which control the adaptor behaviour, rather than the backend behaviour, those options should be clearly documented.
 
 ## Language
 
+* Try to be mindful of what sort of language to use when describing an Operation. For example, when documenting a HTTP helper, the language should relate to HTTP concepts. It's about fetching resources, not fetching lists of sObjects. When documenting something of a higher order, like submitting a form, try to use the language familiar to the backend service.
+* Usually `options` are things that you pass into an adaptor to change the adaptor's behaviour (like which HTTP method to use)
+* Usually `parameters` or `params` are things you pass through to the backing service or endpoint (like url queries)
 
 ## Examples
 
