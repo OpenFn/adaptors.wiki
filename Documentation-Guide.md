@@ -1,6 +1,8 @@
 A reference for public adaptor API documentation.
 
 Following these rules ensures consistency across the doc site and a better experience for everyone.
+ 
+A good model for docs is Commcare (ignoring `fetchReportData`): https://docs.openfn.org/adaptors/packages/commcare-docs
 
 ## Detail
 
