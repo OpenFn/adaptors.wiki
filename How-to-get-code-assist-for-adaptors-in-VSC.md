@@ -2,7 +2,7 @@ If you're working from a github repo you won't get code-completion in VSC.
 
 One day we'll create a VSC plugin to enable this seamlessly. But in the meantime, you can do it with this one weird trick:
 
-* Install an adaptor somewhere globally
+* Install an adaptor globally
   * `npm -g install @openfn/language-commcare`
   * run this from your project folder to avoid asdf issues
 * Get the path to the global installation
