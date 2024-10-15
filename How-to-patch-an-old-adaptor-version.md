@@ -13,7 +13,8 @@ This Wiki will show you how to do it.
 1. Checkout a new branch from this tag
 1. Make your changes
 1. Create a changeset
-1. Open a PR and review as usual
+1. Open a PR and add the `DO NOT MERGE` label
+1. Review as usual
 1. When you're ready, bump versions
 
 Note: If you're bumping common, you may have to update dependencies of packages within the monorepo. Do not create changesets for these packages unless you absolutely have to.
@@ -59,5 +60,7 @@ Do not delete the branch.
 
 ## Examples
 
-https://github.com/OpenFn/adaptors/pull/784
-https://github.com/OpenFn/adaptors/pull/703
+Some old patch branches for reference:
+
+* https://github.com/OpenFn/adaptors/pull/784
+* https://github.com/OpenFn/adaptors/pull/703
