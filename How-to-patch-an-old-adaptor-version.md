@@ -54,6 +54,8 @@ You should probably use `--dry-run` first to test changes before actually releas
 
 ## Tidyup
 
+You may have to push tags for the new versions manually.
+
 Close the PR.
 
 Do not delete the branch.
