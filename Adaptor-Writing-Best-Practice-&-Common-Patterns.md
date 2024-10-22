@@ -4,14 +4,28 @@ It includes advice and guidance on how to design the adaptor API (in other words
 
 You may want to check out the [Creating A New Adaptor](https://github.com/OpenFn/adaptors/wiki/Creating-a-new-Adaptor) guide to get started.
 
-Checklist
+## What is an adaptor?
 
-You need to consider the following before releasing your adaptor:
+It's worth remembering the mission at this stage!
+
+An adaptor sits between the OpenFn platform (ie, app.openfn.org) and some backing service or system (le, Salesforce, Primero).
+
+It's job is to provide a clean, high-level JavaScript interface to uses writing workflows in OpenFn.
+
+Users who write OpenFn job code are usually inexperienced programmers, and rarely experts in all the systems that a workflow has to connect with. A good adaptor will make that user's journey easier.
+
+## Checklist
+
+This is a long page with lots of detailed content.
+
+These are the most important things to understand and remember:
+
 * Is the API design sufficient for your needs, and logically and semantically consisten?
 * Have you created and documented operations?
 * If creating a HTTP/RESTful adaptor, are you using the common request helper?
 * Are references being expanded on each operation?
 
+Read on for more details about how to answer these questions.
 
 ## API Design
 
@@ -35,9 +49,9 @@ Adaptors rarely sit still: we encourage rapid releases and fast iteration. Somet
 
 ## Operations vs Utility Functions
 
-It's important to understand the difference between an operation and a function (or utilit function) in openfn.
+It's important to understand the difference between an operation and a function (or utility function) in OpenFn.
 
-Operations are the main functions of your adaptor. An operation sits at the top level of your code and cannot be called inside a promise or callback. It does not return anything (this is handled by compiler magic). 
+Operations are the main functions of your adaptor . An operation sits at the top level of your code and cannot be called inside a promise or callback. It does not return anything (this is handled by compiler magic). 
 
 An operation is written as a factory function - it's actually an operation factory. An operation is a function that returns a function/promise that takes and returns state, ie, `(userArg1, userArg2) => (state) => Promise<State> | State`.
 
@@ -49,17 +63,21 @@ These utils can be used in job code, but they're also helpful in adaptor impleme
 
 ## Handling State
 
-Most operations will "return" the result or side effect of their actions to the state object.
+Most operations will "return" the result or side effect of their actions to the state object. What that means is that an operation doesn't return directly - job code doesn't do `const data = await get(state.data.url)`. The operation is an asynchronous unit of code which runs serially in the pipeline at runtime. That pipeline uses the state object to transfer data.
 
-Basically, if an operation generates some data that the user might want to use, they should return that result to state.data.
+Basically, if an operation generates some data that the user might want to use, they should return that result to `state.data`.
 
-Usually, we return the "result" of the function to `state.data`. So if an operation fetches records from a server, those records are written to `state.data`.
+Some adaptors use other state properties, like `state.references` (used to store a copy of every `state.data` created throughout the job), `state.response` (used by HTTP functions to write http response metadata) and `state.cursor` (used by the common `cursor` operation).
 
 If your adaptor mutates the state object, you should document this with the `@state` JSdoc annotation (search the repo for `@state` for examples).
 
 ## Documentation
 
-For an operation to be documented, it must be annotated with `@public` and `@function`.
+JSDoc comments from an adaptor are automatically compiled into markdown files by the build process. This markdown will be hosted on docs.openfn.org when your branch is merged to main. So having good JSDoc is super important.
+
+For an operation to appear in public documentation, it must be annotated with `@public` and `@function`.
+
+See the `http` adaptor for good documentation examples. You might also want to look at the [Documentation Guide Wiki](https://github.com/OpenFn/adaptors/wiki/Documentation-Guide).
 
 You can preview the generated documentation by building the adaptor and looking at `docs/index.md`. This markdown file contains all the docs that will be loaded to docs.openfn.org.
 
@@ -67,15 +85,30 @@ To test your docs locally, see [How to test docs changes]()(https://github.com/O
 
 ## Handling Clients
 
-setup, teardown, closuresm config
+Some adaptors require a client object, which is usually an npm library which must be instantiated into memory. The client instance must be made available to the adaptor.
 
-Many adaptors 
+Some older adaptors write the client instance to state, ie `state.client`. But this causes problems if the user returns a custom state object in their job code, because they can accidentally remove the client and break the adaptor.
+
+Instead, we prefer to save the client in a closure variable in the adaptor. This client will be re-instantiated for every job that is run. See the `redis` adaptor for an example.
+
+To add setup and teardown hooks to manage a client, you should declare an `execute` function to override the default execute pipeline. You'll see different examples of this in different examples, but you can copy, paste and modify this simple example:
+```
+export function execute(...operations) {
+  return state => commonExecute(
+    connect,
+    ...operations,
+    disconnect)
+  (state);
+
+}
+```
 
 ## Credentials
 
 TODO: document oath requirements, configuration usage, basic auth in http
 ## Version Numbers and Semver
 
+TODO
 ## Callback functions
 
 Many adaptor functions provide a callback. There are two uses for this:
@@ -100,8 +133,6 @@ fn((state) => {
    return state
 })
 ```
-
-## Chaining 
 
 However! As of mid-2024, callbacks are increasingly being phased out of adaptor design. For adaptors which run on platform v2 (lightning), all operations behave like promises. So instead of this:
 ```
@@ -132,6 +163,7 @@ While it's not necessary for our adaptors to have similar APIs, it is generally 
 
 To this end, there are some patterns and conventions you may wish to adopt in your API design.
 
+TODO
 
 ## Error handling
 
@@ -149,22 +181,21 @@ Unit tests in the adaptor itself can be useful to:
 1.  Validate that the implementation actually works as designed
 1. Catch regressions when the next developer works on the adaptor and accidentally breaks something.
 
-See the Unit Testing Guide for more insight.
+See the [Unit Testing Wiki](https://github.com/OpenFn/adaptors/wiki/Unit-Testing-Guide) for more insight.
 
 ## Other Guidance
 
-
+Assorted tips and tricks
 * The common adaptor exposes a `request` function in `src/util/http.js`. You should use this where possible as a HTTP library, rather than importing third party libraries or using native node ones. This helps ensure a consistent user experience, and also allows for easy mocking of HTTP functions.
 * If you really can't use `request` or the supporting functions on common, we prefer use of the `unidici` library in new adaptors
-* You should wrap almost  all parameters in `expandReferences()` calls (this ensures that arguments can be lazily evaluated against state)
-Eg: 
-
-`get(path, options)`
+* Try to minimise the number of parameters in your function. Required arguments should be a parameter, everything else basically goes into a config object
+* It is probably good practice for every Operation to log what it is doing. Be careful about logging sensitive data - try using summaries to keep the user informed, like `console.log("Query completed with ${result.length} records!"`.
+* You should wrap almost  all parameters in `expandReferences()` calls (this ensures that arguments can be lazily evaluated against state). For example:
 ```
 export function get(path, options) {
   return (state) => {
-    path = expandReferences(path)(state);
-    options = expandReferences(options)(state);
+    const [resolvedPath, resolvedOptioos] = expandReferences(state, path, options);
+   //  Do stuff with the resolved options
 
     return state
   };
