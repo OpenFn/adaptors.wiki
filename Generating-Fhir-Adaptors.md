@@ -118,6 +118,8 @@ At the moment, you have to give the generator a URL to a zip folder containing F
 
 But there are many ways to write and share FHIR specifications. The idea is that the generator will provide interfaces to all of them - including use FHIR tools like firely, or reading from XML formats or from github repos directly.
 
+The concept - and it's super achieveable - is point our tool at any FHIR representation, local or remote, and we'll parse and generate from it.
+
 # Using an Adaptor
 
 Like any adaptor, you can use the builder functions with Lightning.
