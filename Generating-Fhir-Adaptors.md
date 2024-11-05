@@ -44,7 +44,7 @@ IMPORTANT: Builders are NOT operations and cannot be run at the top of your job 
 
 As well as resource builders, also note the datatype builders in `util.`, ie, `util.coding.
 
-A builder takes a profile name as the first argument, and a set of properties as the second. It returns a JSON FHIR resource.
+A builder takes a profile name as the first argument (which should be provided by code assist), and a set of properties as the second. It returns a JSON FHIR resource.
 
 NOTE: I'll soon make it so that if you don't pass a string as the  first argument, a default profile will be greated
 
