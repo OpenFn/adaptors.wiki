@@ -14,16 +14,47 @@ The goals of the adaptor are:
 - To automate rote and boiler-plate  fields
 - To simplify creation of FHIR constructs like codings and extensions
 
+It's really cool you guys.
+
 # Using the Builders
 
-Builders will default all required  values and patterns on the generated objects.
+The adaptor will expose a bunch of helper functions for you, called builders. Access them from the `builders` or `b` namespace. Like this:
+
+```
+const result = b.patient('patient', {
+  id: input.id,
+  religion: util.concept(
+    religion.display,
+    util.coding(
+      religion.code,
+      'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation'
+    )
+  ),
+  identifier: input.identifier,
+  name: input.name,
+  telecom: input.telecom,
+  gender: input.gender,
+  birthDate: input.birthDate,
+  maritalStatus: input.maritalStatus,
+  managingOrganization: input.managingOrganization,
+  address: input.address.map(mapAddress),
+});
+```
+IMPORTANT: Builders are NOT operations and cannot be run at the top of your job code. Use them in `create()` calls or `fn()` callbacks.
+
+As well as resource builders, also note the datatype builders in `util.`, ie, `util.coding.
+
+A builder takes a profile name as the first argument, and a set of properties as the second. It returns a JSON FHIR resource.
+
+NOTE: I'll soon make it so that if you don't pass a string as the  first argument, a default profile will be greated
+
+Builders will default all required values and patterns on the generated objects.
 
 [Note - I don't have the language for this bit yet, bear with me] Builders will simplify the creation of _typed fields_. For example if an extension supports `valueDateTime` or `valueString`, the  builder will expose a `value` field, which will be converted into the typed field name.
 
 So if you do something like `builders.patient('patient', { value: '2024-11-02' })`, the builder will generate an object like `{ resourceType: 'Patient', valueDateTime: '2024-12-02' }` (TODO: find a better example)/
 
 Builders also simplify extensions (this is still being worked on a bit). So a builder might provide a field called `nextVisitDate`, which will be converted in an extension and added to the extensions array, with the correct url, by the builder for you.
-
 
 # Generating an adaptor
 
@@ -77,12 +108,26 @@ Note that package.json contains metadata about the last time the adaptor was gen
   },
 }
 ```
+# Releasing
 
-
+A generated FHIR adaptor must be released through the usual channels. Raise a PR and target it at main. We'll review and merge and it'll be released to npm and Lightning.
 
 # Input Sources
 
+At the moment, you have to give the generator a URL to a zip folder containing FHIR spec files as JSON.
+
+But there are many ways to write and share FHIR specifications. The idea is that the generator will provide interfaces to all of them - including use FHIR tools like firely, or reading from XML formats or from github repos directly.
+
 # Using an Adaptor
 
-Use it with lightning and code assist
+Like any adaptor, you can use the builder functions with Lightning.
 
+The Lightning editor should support full code assist for all builders: so when you start typing, it'll suggest the valid keys for you and provide inline documentation. This is neat.
+
+You should be able to get code assist in VSC too, if you use the setup steps in this repo.
+
+# Docs
+
+At the moment docs for generated adaptors are pretty terrible - see [fhir-ndr-et](https://docs.openfn.org/adaptors/packages/fhir-ndr-et-docs#builders_encounter). 
+
+But we have all the information needed to provide full inline documentation, documenting every valid property. We'll do that soon.
