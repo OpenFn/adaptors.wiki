@@ -71,6 +71,20 @@ Some adaptors use other state properties, like `state.references` (used to store
 
 If your adaptor mutates the state object, you should document this with the `@state` JSdoc annotation (search the repo for `@state` for examples).
 
+## Namespacing
+
+Occasionally you'll want to write code that doesn't appear at the top level of an adaptor. Like using `http.get()` instead of `get()`. This is particularly useful for utility functions which are not operations, which should generally be namespaced under `util.helper()`.
+
+By default, all functions not found in Adaptor.js will be namespaced under their filename. So if you create `util.js`, all functions inside it will be automatically namespaced under `util` (this is how `collections` works).
+
+You can override the namespace by setting the `@namespace foo` JSDoc on the function documentation. You need to do this for every public function in the file (sorry, maybe one day someone will find a nice way to namespace a file automatically).
+
+If you want to write a function in another file but remove its namespace, you can set `@namespace global`
+
+Remember that you may need to export namespaced functions from index.ts if it exists (see common)
+
+See common/util for reference
+
 ## Documentation
 
 JSDoc comments from an adaptor are automatically compiled into markdown files by the build process. This markdown will be hosted on docs.openfn.org when your branch is merged to main. So having good JSDoc is super important.
