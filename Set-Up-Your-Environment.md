@@ -31,12 +31,14 @@ asdf plugin-add pnpm https://github.com/jonathanmorley/asdf-pnpm.git
 asdf install
 ```
 
-4. **@openfn/cli [Optional]**
-   - To install, use the following command:
+4. **Install the OpenFn CLI**
 
+To install, use the following command:
 ```bash
 npm install -g @openfn/cli
 ```
-   - For more information, run `openfn --help`.
+For more information, run `openfn --help`.
+
+***
 
 Follow these steps to prepare your environment for adaptor development.
