@@ -11,7 +11,7 @@ Adaptors:
 pnpm -C packages/<adaptor> pnpm build docs --watch
 pnpm docs:watch
 ```
-Docss:
+Docs:
 ```
 yarn start:dev
 yarn generate-adaptors -w
