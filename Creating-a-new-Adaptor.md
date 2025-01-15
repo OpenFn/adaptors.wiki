@@ -5,11 +5,10 @@ An adaptor is an open-source Javascript module that provides OpenFn users with a
 This repo contains a command called `generate` which will automatically create all the code required for a basic adaptor which calls out to a REST API. You'll need to implement the logic you need from there.
 
 # Requirements
-
-* Create a fork of this repo on your local machine
-* Iinstall the OpenFn CLI `npm install -g @openfn/cli`
-* Ensure the OPENFN_REPO_DIR env var is set to to the root of this repo, ie,  `export OPENFN_REPO_DIR=~/repo/openfn/cli-repo`
-* Ensure you have the logo images of the adaptor you need to create: a rectangle 512x190px and a square-256x256px
+- Set up your environment first: [Setting Up Your Development Environment](https://github.com/OpenFn/adaptors/wiki/Creating-a-new-Adaptor/_edit#).
+- Create a fork of this repo on your local machine
+- Ensure the `OPENFN_REPO_DIR` env var is set to to the root of this repo, ie,  `export OPENFN_REPO_DIR=~/repo/openfn/cli-repo`
+- Ensure you have the logo images of the adaptor you need to create: a rectangle 512x190px and a square-256x256px
 
 # Steps
 
