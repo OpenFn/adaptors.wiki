@@ -6,4 +6,4 @@ Every page of the wiki should be considered a work-in-progress. We revise conten
 
 The wiki includes general guides and technical details around the construction and design of adaptors, as well as tips, tricks and development aides to make life easier.
 
-⭐ **Check out this [Youtube Playlist](https://www.youtube.com/playlist?list=PL1pD3-abjHJ1cSQAoMd_ODCU_AauvyZeL) for more detailed guidance and a tutorial. **
+⭐ Check out this [Youtube Playlist](https://www.youtube.com/playlist?list=PL1pD3-abjHJ1cSQAoMd_ODCU_AauvyZeL) for more detailed guidance and a tutorial. ⭐ 
