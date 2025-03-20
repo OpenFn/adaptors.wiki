@@ -1,8 +1,10 @@
 # Warning
 
-Everything on this page is a work in progress
+Since releasing the new fhir-4 adaptor, the generator now generates code in TypeScript. It breaks existing support for generating adaptors from Implementation Guides - although this will be restored soon.
 
-This document describes the desired/planned behaviour - not necessarily the actual behaviour right now. Some details may be off.
+See https://github.com/OpenFn/adaptors/issues/955 for the gritty details
+
+As a result, this guide is currently out of date and will be updated soon.
 
 # Overview
 
