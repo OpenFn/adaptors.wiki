@@ -116,6 +116,16 @@ export function execute(...operations) {
 
 }
 ```
+## Security Considerations
+
+Adaptors are responsible for processing highly sensitive personal data, and through their credentials can be used to access critical datasets and major organisations.
+
+Don't panic, but there are a few things we should keep in mind:
+
+- We should generally avoid passing values from straight from state into SQL queries, because they could be vectors for injection attacks. Where possible, use SQL builder functions rather than creating raw strings. If strings are being constructed in the adaptor, use as  much structure as possible and don't allow arbitrary strings to be passed.
+- When using client objects from npm, consider whether they are safe to expose or export directly. If I console.log the client, will it expose credentials? Or PII? Generally clients should be wrapped, rather than directly exposed.
+- When using REST and HTTP APIs, be mindful of exposing sensitive headers - especially in error handling and logging.
+- Avoid logging data directly from the adaptor. Don't say "fetched object <id>: { ...json here }", say "fetched 1 object". If the id is not sensitive you can log that. If it is, just log part of it (the first/last characters). The aim of logging is to inform developers what's going on inside an operation. But let job code decide when actual data gets logged to the console.
 
 ## Credentials
 
