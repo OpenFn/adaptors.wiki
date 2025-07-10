@@ -24,8 +24,8 @@ asdf version
    - First-time users should add the necessary plugins to asdf before installing the versions specified in `.tool-versions`:
 
 ```bash
-asdf plugin-add nodejs https://github.com/asdf-vm/asdf-nodejs.git
-asdf plugin-add pnpm https://github.com/jonathanmorley/asdf-pnpm.git
+asdf plugin add nodejs https://github.com/asdf-vm/asdf-nodejs.git
+asdf plugin add pnpm https://github.com/jonathanmorley/asdf-pnpm.git
 
 # Install the required versions from .tool-versions
 asdf install
