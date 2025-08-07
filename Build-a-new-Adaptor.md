@@ -1,3 +1,35 @@
+# tl;dr
+
+1. Generate the adaptor structure:
+
+   ```bash
+   pnpm generate <adaptor-name>
+   cd packages/<adaptor-name>
+   pnpm install
+   pnpm build --watch
+   ```
+
+2. Add your logo images to `packages/<adaptor-name>/assets/`:
+
+   - `rectangle.png` (512x190px)
+   - `square.png` (256x256px)
+
+3. [Implement your adaptor](https://github.com/OpenFn/adaptors/wiki/Adaptor-Writing-Best-Practice-&-Common-Patterns) in `packages/<adaptor-name>/src/Adaptor.js`
+
+4. Test your adaptor: [See unit test guideline](https://github.com/OpenFn/adaptors/wiki/Unit-Testing-Guide)
+   ```bash
+   pnpm test
+   ```
+  
+
+5. Create a test job in `tmp/job.js` and initial state in `tmp/state.json` then run:
+
+   ```bash
+   openfn tmp/job.js -ma <adaptor-name> -s tmp/state.json -o tmp/output.json
+   ```
+   > `openfn help` will show you the full list of options.
+---
+
 This guide is your first stop to generating a brand new OpenFn adaptor.
 
 An adaptor is an open-source Javascript module that provides OpenFn users with a clean set of helper functions that help communicate with a specific external system. See [our docs site](https://docs.openfn.org/adaptors) for more on adaptors and how they interface with the OpenFn platform.
