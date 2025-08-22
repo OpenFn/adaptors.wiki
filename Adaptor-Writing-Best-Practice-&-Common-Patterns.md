@@ -47,6 +47,26 @@ Adaptor design is usually tactical - we design and implement the smallest surfac
 
 Adaptors rarely sit still: we encourage rapid releases and fast iteration. Sometimes you just don't know what you need until you're half-way through a workflow implementation, and requirements often change. This is fine.
 
+## Get one vs Get List
+
+Its common to have an API where you have one function to fetch a single item, and another function to fetch multiple items. For example, get one patient by id, versus get a bunch of patients with a query.
+
+There are several ways to implement this - some are better than others
+
+❌ `getPatients({ patientId })`
+
+It is tempting to squash get one and get many into a single function with an optional id. If the id is present it'll just return that one item, otherwise it'll return a bunch. We've used this pattern. But most options on the object parameter only apply to the list API, so the docs get confusing. And do you expect `state.data` to be a single object, or an array of objects?
+
+❌ `getPatient(id)` / `getPatients(options)`
+
+You see this a lot in APIs, where a singleton and plural function have different signatures but only a single letter difference. This is kind of OK but the names are so similar it can cause confusion.
+
+✅ `getPatient(id)` / `listPatients(options)`
+
+Many REST APIs use the semantics of "Get" versus "list" to handle one or many options - and this is a great way to structure the API. It's less subtle than `getPatient/getPatients`, and the `list` verb probably gives you a better idea of what to expect.
+
+`search()` is probably a good alterantive to `list()`, but our APIs should generally prefer one or the other across adaptors
+
 ## Operations vs Utility Functions
 
 It's important to understand the difference between an operation and a function (or utility function) in OpenFn.
