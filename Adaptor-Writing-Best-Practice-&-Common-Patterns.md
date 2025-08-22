@@ -47,7 +47,7 @@ Adaptor design is usually tactical - we design and implement the smallest surfac
 
 Adaptors rarely sit still: we encourage rapid releases and fast iteration. Sometimes you just don't know what you need until you're half-way through a workflow implementation, and requirements often change. This is fine.
 
-## Get one vs Get List
+## Get One vs Get Many
 
 Its common to have an API where you have one function to fetch a single item, and another function to fetch multiple items. For example, get one patient by id, versus get a bunch of patients with a query.
 
