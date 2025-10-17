@@ -2,7 +2,7 @@ This is a living document for best practice guidelines for how to create adaptor
 
 It includes advice and guidance on how to design the adaptor API (in other words, what functions do you expose to users, and what parameters to they take?), as well how to actually implement the API.
 
-You may want to check out the [Creating A New Adaptor](https://github.com/OpenFn/adaptors/wiki/Creating-a-new-Adaptor) guide to get started.
+You may want to check out the [Build A New Adaptor](https://github.com/OpenFn/adaptors/wiki/Build-a-new-Adaptor) guide to get started.
 
 ## What is an adaptor?
 
