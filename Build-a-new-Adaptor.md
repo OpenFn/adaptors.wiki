@@ -2,7 +2,9 @@ This guide is your first stop to generating a brand new OpenFn adaptor.
 
 An adaptor is an open-source Javascript module that provides OpenFn users with a clean set of helper functions that help communicate with a specific external system. See [our docs site](https://docs.openfn.org/adaptors) for more on adaptors and how they interface with the OpenFn platform.
 
+
 This repo contains a command called `generate` which will automatically create all the code required for a basic adaptor which calls out to a REST API. You'll need to implement the logic you need from there.
+
 
 # Requirements
 - Set up your environment first: [Setting Up Your Development Environment](https://github.com/OpenFn/adaptors/wiki/Set-Up-Your-Environment#).
@@ -52,3 +54,7 @@ openfn tmp/expression.js -ma <adaptor name> -o tmp/output.json -s tmp/state.json
 ```
 
 The different output from you running the jobs will be temporarily stored in `output.json`
+
+## Next Steps
+
+Check out the [Best Practice](https://github.com/OpenFn/adaptors/wiki/Adaptor-Writing-Best-Practice-&-Common-Patterns) page for more guidelines about how to go about creating the ultimate adaptor
