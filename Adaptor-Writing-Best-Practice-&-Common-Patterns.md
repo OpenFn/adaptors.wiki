@@ -115,7 +115,7 @@ See the `http` adaptor for good documentation examples. You might also want to l
 
 You can preview the generated documentation by building the adaptor and looking at `docs/index.md`. This markdown file contains all the docs that will be loaded to docs.openfn.org.
 
-To test your docs locally, see [How to test docs changes]()(https://github.com/OpenFn/adaptors/wiki/How-to-test-docs-changes)
+To test your docs locally, see [How to test docs changes](https://github.com/OpenFn/adaptors/wiki/How-to-test-docs-changes)
 
 ## Handling Clients
 
