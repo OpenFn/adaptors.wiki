@@ -1,6 +1,6 @@
 The Adaptors wiki contains guides, processes and best practice
 
-[COMING SOON] See the wiki folder inside for the latest and greatest docs.
+See the wiki folder inside the repo for the latest and greatest docs.
 
 Check out this [Youtube Playlist](https://www.youtube.com/playlist?list=PL1pD3-abjHJ1cSQAoMd_ODCU_AauvyZeL) for more detailed guidance and a tutorial.
 
