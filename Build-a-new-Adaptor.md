@@ -1,6 +1,7 @@
 THIS RESOURCE IS MOVING
 
 SEE WIKI
+
 ---
 
 This guide is your first stop to generating a brand new OpenFn adaptor.
