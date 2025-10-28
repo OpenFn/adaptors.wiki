@@ -1,3 +1,7 @@
+THIS RESOURCE IS MOVING - SEE WIKI!
+
+---
+
 This is a living document for best practice guidelines for how to create adaptors.
 
 It includes advice and guidance on how to design the adaptor API (in other words, what functions do you expose to users, and what parameters to they take?), as well how to actually implement the API.
