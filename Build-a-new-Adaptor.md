@@ -1,3 +1,8 @@
+THIS RESOURCE IS MOVING
+
+SEE WIKI
+---
+
 This guide is your first stop to generating a brand new OpenFn adaptor.
 
 An adaptor is an open-source Javascript module that provides OpenFn users with a clean set of helper functions that help communicate with a specific external system. See [our docs site](https://docs.openfn.org/adaptors) for more on adaptors and how they interface with the OpenFn platform.
