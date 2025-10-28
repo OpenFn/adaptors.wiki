@@ -1,3 +1,7 @@
+THIS RESOURCE IS MOVING - SEE WIKI!
+
+---
+
 # Warning
 
 Since releasing the new fhir-4 adaptor, the generator now generates code in TypeScript. It breaks existing support for generating adaptors from Implementation Guides - although this will be restored soon.
