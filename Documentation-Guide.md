@@ -1,3 +1,7 @@
+THIS RESOURCE IS MOVING - SEE WIKI!
+
+---
+
 A reference for public adaptor API documentation.
 
 Following these rules ensures consistency across the doc site and a better experience for everyone.
